@@ -1,0 +1,14 @@
+node_modules
+dist
+.env*
+!.env.example
+
+# Temporary / legacy files
+scratch/
+website Alcateia.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
