@@ -70,6 +70,10 @@ async function serveStatic(reqPath, res) {
     const ext = path.extname(filePath).toLowerCase();
     res.statusCode = 200;
     res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     res.setHeader(
       'Cache-Control',
       ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable'
