@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alcateiatecnologia.com/sitemap.xml
+Sitemap: https://alcateia.site/sitemap.xml
