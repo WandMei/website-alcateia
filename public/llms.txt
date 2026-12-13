@@ -1,0 +1,18 @@
+# Alcateia Tecnologia
+
+> Soluções de automação empresarial com Inteligência Artificial, Agentes Autônomos, WhatsApp API, integrações via n8n, CRM e Landing Pages de alta conversão para empresas no Brasil.
+
+## Sobre
+A Alcateia Tecnologia estrutura o atendimento digital e a operação comercial de empresas B2B e B2C, conectando páginas de alta conversão, agentes de IA humanizados (24/7) no WhatsApp, Instagram, Facebook e Telegram, e fluxos automatizados integrados ao CRM/ERP.
+
+## Principais Serviços
+- **Agentes de IA Omnichannel:** Atendimento e qualificação de leads 24/7 no WhatsApp, Instagram, Facebook e Telegram.
+- **Automação e Integração com CRM:** Fluxos sob medida com n8n, APIs e webhooks conectados ao CRM, agenda e ERP.
+- **Landing Pages de Alta Conversão:** Páginas rápidas e persuasivas focadas em captação e qualificação de leads.
+
+## Links Oficiais e Contato
+- Site oficial: https://alcateia.site/
+- WhatsApp comercial: https://wa.me/5514997978162 (+55 14 99797-8162)
+- E-mail: techalcateia@gmail.com
+- Instagram: https://www.instagram.com/techalcateia/
+- Facebook: https://www.facebook.com/techalcateia/
