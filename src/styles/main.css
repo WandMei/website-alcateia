@@ -70,9 +70,75 @@
       animation: heroChatFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
+    /* ── Efeito 1: texto revelado por máscara (títulos H2) ───────────── */
+    .mask-reveal {
+      overflow: hidden;
+      /* folga para não cortar descendentes (g, p, y) */
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
+    }
+    .mask-reveal__inner {
+      display: block;
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+      transition:
+        transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.9s ease;
+      will-change: transform, opacity;
+    }
+    .mask-reveal.is-revealed .mask-reveal__inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+
+    /* ── Efeito 2: hero vivo (só transform/opacity → compositor/GPU) ─── */
+    @keyframes heroFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(0, -10px, 0); }
+    }
+    @keyframes heroGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50%      { opacity: 0.9;  transform: scale(1.08); }
+    }
+    [data-hero-live] {
+      position: relative;
+      animation: heroFloat 7s ease-in-out infinite;
+    }
+    [data-hero-live]::before {
+      content: '';
+      position: absolute;
+      inset: -12% -8%;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(58, 176, 255, 0.28), rgba(58, 176, 255, 0) 70%);
+      animation: heroGlow 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    [data-hero-live].is-paused,
+    [data-hero-live].is-paused::before {
+      animation-play-state: paused;
+    }
+
+    /* ── Efeito 3: View Transitions (troca de abas e plano mensal/anual) ─ */
+    [data-hero-chat-panels] { view-transition-name: hero-chat; }
+    #starterPriceAnnual, #starterPriceMonthly { view-transition-name: price-starter; }
+    #omniPriceAnnual, #omniPriceMonthly { view-transition-name: price-omni; }
+
+    /* O resto da página não participa da transição (evita "piscar" a tela toda) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation: none; }
+    ::view-transition-group(hero-chat),
+    ::view-transition-group(price-starter),
+    ::view-transition-group(price-omni) {
+      animation-duration: 0.32s;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-chat-animate {
-        animation: none;
-      }
+      .hero-chat-animate { animation: none; }
+      [data-hero-live], [data-hero-live]::before { animation: none; }
+      .mask-reveal__inner { opacity: 1; transform: none; transition: none; }
+      ::view-transition-group(*) { animation: none; }
     }
   

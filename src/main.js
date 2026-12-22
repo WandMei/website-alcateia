@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
 import { WHATSAPP_NUMBER, WHATSAPP_MESSAGES } from './config.js';
+import { initEffects, withViewTransition, canViewTransition } from './effects.js';
 
 let currentBillingCycle = 'Anual';
 const $ = (id) => document.getElementById(id);
@@ -24,13 +25,15 @@ function setBillingCycle(cycle) {
   currentBillingCycle = cycle;
   const annual = cycle === 'Anual';
 
-  $('billingBtnAnnual').className = annual ? BTN_ACTIVE : BTN_INACTIVE;
-  $('billingBtnMonthly').className = annual ? BTN_INACTIVE : BTN_ACTIVE;
+  withViewTransition(() => {
+    $('billingBtnAnnual').className = annual ? BTN_ACTIVE : BTN_INACTIVE;
+    $('billingBtnMonthly').className = annual ? BTN_INACTIVE : BTN_ACTIVE;
 
-  $('starterPriceAnnual').classList.toggle('hidden', !annual);
-  $('starterPriceMonthly').classList.toggle('hidden', annual);
-  $('omniPriceAnnual').classList.toggle('hidden', !annual);
-  $('omniPriceMonthly').classList.toggle('hidden', annual);
+    $('starterPriceAnnual').classList.toggle('hidden', !annual);
+    $('starterPriceMonthly').classList.toggle('hidden', annual);
+    $('omniPriceAnnual').classList.toggle('hidden', !annual);
+    $('omniPriceMonthly').classList.toggle('hidden', annual);
+  });
 }
 
 const LEGAL_DOCS = {
@@ -139,7 +142,7 @@ function initHeroSegmentTabs() {
   const chatChannel = $('heroChatChannel');
   if (!tabs.length || !panels.length) return;
 
-  const activateHeroTab = (tabKey, { animate = true } = {}) => {
+  const applyHeroTab = (tabKey, { animate = true } = {}) => {
     let activeBtn = null;
 
     tabs.forEach((btn) => {
@@ -171,6 +174,16 @@ function initHeroSegmentTabs() {
         void target.offsetWidth;
         target.classList.add('hero-chat-animate');
       }
+    }
+  };
+
+  // Troca de aba com View Transition (cross-fade nativo); fallback: animação CSS antiga.
+  const activateHeroTab = (tabKey, { animate = true } = {}) => {
+    if (!animate) return applyHeroTab(tabKey, { animate: false });
+    if (canViewTransition()) {
+      withViewTransition(() => applyHeroTab(tabKey, { animate: false }));
+    } else {
+      applyHeroTab(tabKey, { animate: true });
     }
   };
 
@@ -217,6 +230,7 @@ document.documentElement.style.overflow = '';
 document.body.style.overflowY = '';
 initWhatsappLinks();
 initHeroSegmentTabs();
+initEffects();
 
 $('waPreModal')?.addEventListener('click', (e) => {
   if (e.target === e.currentTarget) closeWaPreModal();
